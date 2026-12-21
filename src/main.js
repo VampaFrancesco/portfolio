@@ -1,14 +1,13 @@
-const captions = [
-  'Funziona in locale.',
-  'È una feature, giuro.',
-  'Ultimo commit, poi dormo.',
-  'git commit -m "fix fix"',
-  'Il bug era un punto e virgola.',
-]
 const photo = document.querySelector('#photo')
+const caption = photo.querySelector('span')
+const jokes = {
+  it: ['È una feature, giuro.', 'Ultimo commit, poi dormo.', 'Il bug era un punto e virgola.'],
+  en: ['It’s a feature, I swear.', 'One last commit, then bed.', 'It was a semicolon.'],
+}
+const captions = [caption.textContent, ...jokes[document.documentElement.lang], 'git commit -m "fix fix"']
 let index = 0
 
 photo.addEventListener('click', () => {
   index = (index + 1) % captions.length
-  photo.querySelector('span').textContent = captions[index]
+  caption.textContent = captions[index]
 })

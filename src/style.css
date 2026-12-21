@@ -35,7 +35,7 @@ body { background: #f8f8f1; color: var(--color-ink); font-weight: 550; }
 header { height: 86px; font-size: .965rem; font-weight: 700; }
 .logo { font-size: 2.6rem; font-weight: 800; letter-spacing: -.09em; line-height: 1; padding-right: .1em; }
 :is(.logo,h1,h2) span,.label, a:hover { color: var(--color-leaf); }
-nav { margin-left: 5rem; }
+nav { margin-left: 9.5rem; }
 a,button { transition: color .2s, background-color .2s, transform .25s; }
 .pill { @apply inline-flex items-center gap-4 rounded-full text-white font-bold; }
 .dark { @apply bg-ink px-6 py-3; }
@@ -112,7 +112,7 @@ footer { border-top: 1px solid var(--color-rule); font-size: .9rem; padding: 2re
   h3 { font-size: 1.55rem; }
   footer span { width: 100%; }
 }
-@media(max-width: 479px) {
+@media(max-width: 575px) {
   header .dark { display: none; }
   nav { font-size: .9rem; }
   .green { padding: 14px 20px; font-size: .95rem; gap: .6rem; }
@@ -120,4 +120,31 @@ footer { border-top: 1px solid var(--color-rule); font-size: .9rem; padding: 2re
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,*::before,*::after { transition: none !important; }
+}
+
+.languages { display: flex; align-items: center; font: 500 .9rem var(--font-mono); }
+.languages a { padding: .65rem .38rem; color: #555c53; }
+.languages span { color: #7b8077; }
+.languages a[aria-current],.languages a:hover { color: var(--color-leaf); text-decoration: underline 2px; text-underline-offset: .3em; }
+.studies { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+.studies li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1.25rem; }
+.studies li + li { margin-top: 2rem; border-top: 1px solid var(--color-rule); padding-top: 2rem; }
+.period { font: 500 .87rem/1.6 var(--font-mono); padding-top: .2rem; color: var(--color-leaf); }
+.studies h3 { font-size: clamp(1.24rem,1.8vw,1.5rem); line-height: 1.25; margin: 0 0 .45rem; }
+.school { font-weight: 700; }
+.note { margin-top: .75rem; color: #41463f; line-height: 1.65; }
+@media (max-width: 1023px) {
+  .studies li { grid-template-columns: 1fr; gap: .45rem; }
+  nav { margin-left: 2rem; }
+}
+@media (max-width: 767px) {
+  .studies { grid-template-columns: 1fr; }
+  nav { margin-left: 0; gap: .9rem; }
+  .languages { font-size: .82rem; }
+  .languages a { padding-inline: .28rem; }
+}
+@media (max-width: 399px) {
+  nav { font-size: .8rem; gap: .65rem; }
+  .languages { font-size: .76rem; }
+  .languages a { padding-inline: .23rem; }
 }

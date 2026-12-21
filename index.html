@@ -6,10 +6,15 @@
   <title>Francesco Vampa — Software Developer</title>
   <meta name="description" content="Sviluppatore software e studente magistrale all’Università dell’Aquila. Progetti, esperienza e contatti di Francesco Vampa.">
   <link rel="canonical" href="https://francescovampa.it/">
+  <link rel="alternate" hreflang="it" href="https://francescovampa.it/">
+  <link rel="alternate" hreflang="en" href="https://francescovampa.it/en/">
+  <link rel="alternate" hreflang="x-default" href="https://francescovampa.it/">
   <meta property="og:title" content="Francesco Vampa — Software Developer">
   <meta property="og:description" content="API REST, applicazioni web e progetti IoT. Il mio lavoro, con il codice su GitHub.">
   <meta property="og:image" content="https://francescovampa.it/francesco-vampa.webp">
   <meta property="og:url" content="https://francescovampa.it/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/src/style.css">
@@ -35,7 +40,14 @@
       <a href="#profilo">Chi sono</a>
       <a href="#social">Social</a>
     </nav>
-    <a href="mailto:francescovampa@gmail.com" class="pill dark">Scrivimi <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <div class="flex items-center gap-5">
+      <div class="languages" role="group" aria-label="Lingua">
+        <a lang="it" hreflang="it" aria-label="IT — Italiano" href="/" aria-current="page">IT</a>
+        <span aria-hidden="true">/</span>
+        <a lang="en" hreflang="en" aria-label="EN — English" href="/en/">EN</a>
+      </div>
+      <a href="mailto:francescovampa@gmail.com" class="pill dark">Scrivimi <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
   </header>
   <main id="main" class="wrap">
     <section class="hero grid items-center md:grid-cols-[1.2fr_1fr]" aria-label="Presentazione">
@@ -99,9 +111,36 @@
       <h2>Chi sono<span>.</span></h2>
       <div class="bio space-y-5">
         <p>Mi piace la parte di un’applicazione che si vede meno. Chi può aprire una missione di soccorso? Come si conserva la storia di una visita medica? Da queste domande parto per progettare dati e API.</p>
-        <p>Durante il tirocinio in <strong>Aesys Tech</strong> ho contribuito alla migrazione di un’applicazione Java da servlet a microservizi. Ho lavorato con Spring Boot e Hibernate e documentato le API REST con OpenAPI.</p>
-        <p>Mi sono laureato in Informatica all’<strong>Università dell’Aquila</strong>. Per la tesi ho sviluppato il modulo paziente di un sistema di supporto alle decisioni in dermatologia, per consentire l’accesso online e i controlli nel tempo.</p>
+        <p>Durante le 150 ore di tirocinio in <strong>Aesys Tech</strong> ho contribuito alla migrazione di un’applicazione Java da servlet a microservizi. Ho lavorato con Spring Boot e Hibernate e documentato le API REST con OpenAPI.</p>
       </div>
+    </section>
+    <section id="formazione" class="block-section studies">
+      <h2>Formazione<span>.</span></h2>
+      <ol>
+        <li>
+          <p class="period">In corso</p>
+          <div>
+            <h3>Laurea magistrale in Advanced Software Engineering</h3>
+            <p class="school">Università degli Studi dell’Aquila</p>
+            <p class="note">Nei progetti di corso lavoro su architetture software, sistemi autonomi e Internet delle cose.</p>
+          </div>
+        </li>
+        <li>
+          <p class="period">Set 2022 – Ott 2026</p>
+          <div>
+            <h3>Laurea triennale in Informatica</h3>
+            <p class="school">Università degli Studi dell’Aquila</p>
+            <p class="note">Per la tesi ho sviluppato il portale pazienti di un sistema di supporto alle decisioni in dermatologia, per consentire l’accesso online e seguire i controlli nel tempo.</p>
+          </div>
+        </li>
+        <li>
+          <p class="period">2016 – 2021</p>
+          <div>
+            <h3>Diploma di scuola superiore in Informatica</h3>
+            <p class="school">IIS Alessandro Volta</p>
+          </div>
+        </li>
+      </ol>
     </section>
     <section id="social" class="block-section grid md:grid-cols-[2fr_3fr] gap-8">
       <h2>Social e contatti<span>.</span></h2>
@@ -113,7 +152,7 @@
     </section>
   </main>
   <footer class="wrap flex flex-wrap items-center justify-between gap-4">
-    <span>© 2026 Francesco Vampa</span><a href="/privacy">Privacy e cookie</a><a href="#inizio">Torna su ↑</a>
+    <span>© 2026 Francesco Vampa</span><a href="/privacy/">Privacy e cookie</a><a href="#inizio">Torna su ↑</a>
   </footer>
 </body>
 </html>

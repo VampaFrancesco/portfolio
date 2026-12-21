@@ -1,6 +1,7 @@
 {
   "framework": "vite",
   "cleanUrls": true,
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)",

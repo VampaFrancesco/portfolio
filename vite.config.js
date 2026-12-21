@@ -8,6 +8,8 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        english: resolve(import.meta.dirname, 'en/index.html'),
+        englishPrivacy: resolve(import.meta.dirname, 'en/privacy/index.html'),
         privacy: resolve(import.meta.dirname, 'privacy/index.html'),
         missing: resolve(import.meta.dirname, '404.html'),
       },
