@@ -211,3 +211,45 @@ html:has(#certificate[open]) { overflow: hidden; }
 .certificate-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
 .zoom { padding: .5rem 1rem; border: 1px solid var(--color-leaf); color: var(--color-leaf); }
 .certificate-body button:hover { color: white; background: var(--color-leaf); }
+
+/* Project detail pages */
+.project-lead,.project-story {
+  display: grid;
+  gap: clamp(2.5rem,5vw,4.5rem);
+  padding-block: clamp(3rem,5.5vw,5rem);
+}
+.project-lead { grid-template-columns: 1fr 1.06fr; align-items: center; }
+.project-lead img,.project figure img { width: 100%; border-radius: .75rem; }
+.project h1 { font-size: min(5.8vw,5rem); line-height: 1.02; margin-block: .28em .4em; }
+.project .label { font-size: .79rem; line-height: 1.5; }
+.project-story { border-top: 1px solid var(--color-rule); grid-template-columns: 1fr minmax(0,2.4fr); }
+.project aside { padding-top: .35rem; }
+.project ul { margin: .85rem 0 2rem; line-height: 1.95; }
+.source { display: inline-flex; align-items: center; gap: .45em; margin-top: .85rem; text-decoration: underline; text-underline-offset: .25em; }
+.prose { max-width: 46rem; font-size: clamp(1.05rem,1.35vw,1.15rem); line-height: 1.75; color: #41463f; }
+.prose h2 { font-size: clamp(1.7rem,2.7vw,2.25rem); color: var(--color-ink); line-height: 1.18; letter-spacing: -.04em; }
+.prose p { margin-top: 1em; }
+.prose figure { margin-block: 2rem 3rem; }
+.prose figure a { display: block; cursor: zoom-in; }
+.prose figure img { border: 1px solid var(--color-rule); }
+.prose figcaption { margin-top: .8rem; font-size: .92rem; color: #555c53; line-height: 1.55; }
+.prose pre {
+  padding: 1.2rem; margin-block: 1.5rem; border-left: 3px solid var(--color-leaf);
+  white-space: pre-wrap; overflow-wrap: anywhere; background: #e9eee4; color: #124e31; font-size: .9rem;
+}
+.next-project {
+  display: flex; align-items: center; gap: 1.5rem; padding-block: 2.5rem; border-top: 1px solid var(--color-rule);
+  font-size: clamp(1.3rem,2.4vw,2rem); font-weight: 800; letter-spacing: -.04em;
+}
+.next-project img { width: 9rem; border-radius: .5rem; }
+.next-project span { margin-left: auto; font-size: 1.25em; }
+@media (max-width: 767px) {
+  .project h1 { font-size: min(12vw,4.5rem); }
+  .project-lead,.project-story { grid-template-columns: minmax(0,1fr); gap: 2rem; padding-block: 2rem; }
+  .project ul { display: flex; flex-wrap: wrap; column-gap: 1rem; margin: .55rem 0 1.25rem; }
+  .project aside { padding: 0 0 2rem; border-bottom: 1px solid var(--color-rule); }
+  .project .label { font-size: .72rem; }
+  .source { margin-top: .5rem; }
+  .next-project { padding-block: 1.6rem; gap: .85rem; }
+  .next-project img { width: 22%; }
+}

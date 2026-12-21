@@ -1,3 +1,4 @@
+import { projectPages } from './projects/pages.js'
 import { walletPlugin } from './wallet/plugin.js'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -8,6 +9,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
+        ...projectPages(import.meta.dirname),
         main: resolve(import.meta.dirname, 'index.html'),
         english: resolve(import.meta.dirname, 'en/index.html'),
         englishPrivacy: resolve(import.meta.dirname, 'en/privacy/index.html'),

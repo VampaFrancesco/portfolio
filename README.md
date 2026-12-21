@@ -11,6 +11,8 @@ Con Node.js 24 LTS e npm, eseguire `npm ci`, poi `npm run dev`.
 ## Contenuti e pubblicazione
 
 - `index.html` e `en/index.html` contengono progetti, profilo, formazione e recapiti. Aggiornare entrambe le versioni e le rispettive pagine privacy. `src/main.js` gestisce le battute sulla foto.
+- `projects/catalog.js` contiene le schede in italiano e inglese. A ogni avvio di Vite, `projects/pages.js` genera gli HTML in `progetti/` e `en/projects/`. Per un nuovo progetto aggiornare anche le due home e `public/sitemap.xml`.
+- `public/screens/` contiene le schermate dei progetti eseguiti in locale. Sono visibili la specifica OpenAPI in Swagger UI, il flusso di telemetria di Node-RED, lo stato del backend di Architect Council e una partita in JavaFX.
 - `public/` contiene la foto di laurea in WebP, le copertine illustrative in pixel art create con ImageGen e le licenze dei font distribuiti localmente.
 - Vercel usa il preset Vite, il comando `npm run build` e la directory `dist`. Le intestazioni HTTP sono in `vercel.json`. Il sito funziona anche senza configurare i pass.
 - Il sito non integra analytics o strumenti di profilazione. Prima di aggiungere servizi esterni, riesaminare `privacy/index.html`, la policy CSP e le eventuali necessità di consenso. Verificare periodicamente le condizioni dei fornitori.

@@ -41,3 +41,7 @@ test-results/
 *[Ll]aurea*.pdf
 *[Cc]ertificat*.pdf
 *.p7m
+
+# Localized pages generated from projects/catalog.js by Vite
+/progetti/*/index.html
+/en/projects/*/index.html
