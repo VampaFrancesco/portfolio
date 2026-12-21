@@ -72,7 +72,7 @@ test('la triennale apre soltanto l’estratto pubblico in entrambe le lingue', (
   assert.equal(readdirSync('dist', { recursive: true }).some(name => /\.(pdf|p7m)$/i.test(name)), false)
 })
 
-test('le schede presentano il progetto, la schermata e i sorgenti nella lingua scelta', () => {
+test('le schede presentano una descrizione, gli strumenti e il solo link alla repository nella lingua scelta', () => {
   for (const [i, project] of catalog.entries()) {
     const repo = 'https://github.com/VampaFrancesco/' + project.repo
     for (const [j, route] of projectRoutes[i].entries()) {
@@ -80,11 +80,11 @@ test('le schede presentano il progetto, la schermata e i sorgenti nella lingua s
       const content = project[j === 0 ? 'it' : 'en']
       assert.ok(html.includes('<title>' + content.title + ' | Francesco Vampa</title>'))
       assert.ok(html.includes('<meta name="description" content="' + content.intro + '"'))
-      assert.ok(html.includes('href="' + repo + '"'))
-      assert.ok(html.includes('href="' + repo + '/blob/main/' + project.file + '"'))
-      assert.ok(html.includes('src="/screens/' + project.slug + '.webp"'))
-      assert.ok(html.includes('alt="' + content.alt + '"'))
-      assert.ok(html.includes('class="next-project" href="' + projectRoutes[(i + 1) % catalog.length][j] + '"'))
+      const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
+      assert.ok(main.includes(content.intro))
+      for (const tool of project.stack) assert.ok(main.includes('<li>' + tool + '</li>'))
+      assert.deepEqual(Array.from(main.matchAll(/href="([^"]+)"/g), match => match[1]), [repo])
+      assert.doesNotMatch(main, /<pre>|<code>|<figure>|\/screens\/|\.java\b|\/swa\/api\//)
       for (const [k, lang] of ['it', 'en'].entries()) {
         assert.ok(html.includes('hreflang="' + lang + '" href="https://francescovampa.it' + projectRoutes[i][k] + '"'))
       }
