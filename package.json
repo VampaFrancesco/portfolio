@@ -1,0 +1,23 @@
+{
+  "name": "francesco-vampa",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "npm run build && node --test",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
