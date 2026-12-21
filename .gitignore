@@ -28,3 +28,11 @@ credentials*.json
 *.swp
 playwright-report/
 test-results/
+*.cer
+*.csr
+*.certSigningRequest
+*.pkpass
+*.pkpasses
+*service-account*.json
+*service_account*.json
+*wallet*key*.json

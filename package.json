@@ -5,7 +5,8 @@
     "test": "npm run build && node --test",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "wallet:google": "node wallet/google.js"
   },
   "type": "module",
   "private": true,
@@ -19,5 +20,8 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "dependencies": {
+    "passkit-generator": "^3.7.2"
   }
 }

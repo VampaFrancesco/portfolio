@@ -1,9 +1,10 @@
+import { walletPlugin } from './wallet/plugin.js'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [tailwindcss(), walletPlugin()],
   build: {
     rolldownOptions: {
       input: {

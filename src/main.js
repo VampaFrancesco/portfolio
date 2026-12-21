@@ -7,7 +7,9 @@ const jokes = {
 const captions = [caption.textContent, ...jokes[document.documentElement.lang], 'git commit -m "fix fix"']
 let index = 0
 
+photo.disabled = false
 photo.addEventListener('click', () => {
+  photo.querySelector('.photo-hint').hidden = true
   index = (index + 1) % captions.length
   caption.textContent = captions[index]
 })

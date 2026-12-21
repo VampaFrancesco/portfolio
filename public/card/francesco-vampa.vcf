@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Vampa;Francesco;;;
+FN:Francesco Vampa
+TITLE:Software Developer
+EMAIL;TYPE=INTERNET:francescovampa@gmail.com
+URL:https://francescovampa.it/
+X-SOCIALPROFILE;type=github:https://github.com/VampaFrancesco
+X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/francesco-vampa-
+ 523653211/
+END:VCARD
