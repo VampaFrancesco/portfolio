@@ -135,7 +135,10 @@
         <li>
           <p class="period">Set 2022 – Ott 2026</p>
           <div>
-            <h3>Laurea triennale in Informatica</h3>
+            <h3><a id="degree" href="/laurea-informatica.webp" aria-controls="certificate">
+              Laurea triennale in Informatica
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>Vedi certificato</span>
+            </a></h3>
             <p class="school">Università degli Studi dell’Aquila</p>
             <p class="note">Per la tesi ho sviluppato il portale pazienti di un sistema di supporto alle decisioni in dermatologia, per consentire l’accesso online e seguire i controlli nel tempo.</p>
           </div>
@@ -169,6 +172,24 @@
       </div>
     </section>
   </main>
+  <dialog id="certificate" aria-labelledby="certificate-title" aria-describedby="certificate-note">
+    <div class="certificate-body">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="certificate-title">Certificato di laurea</h2>
+        <button type="button" class="dismiss" aria-label="Chiudi" autofocus>
+          <svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 4 12 12M4 16 16 4"/></svg>
+        </button>
+      </div>
+      <p>Informatica · Università degli Studi dell’Aquila · 17 ottobre 2026</p>
+      <div class="certificate-sheet">
+        <img src="/laurea-informatica.webp" width="1524" height="732" loading="lazy" alt="Francesco Vampa ha conseguito la laurea triennale in Informatica (L-31) il 17 ottobre 2026.">
+      </div>
+      <div class="certificate-tools">
+        <p id="certificate-note">Estratto del certificato con alcuni dati oscurati.</p>
+        <button class="zoom" type="button" data-reset="Adatta alla finestra">Ingrandisci</button>
+      </div>
+    </div>
+  </dialog>
   <footer class="wrap flex flex-wrap items-center justify-between gap-4">
     <span>© 2026 Francesco Vampa</span><a href="/privacy/">Privacy e cookie</a><a href="#inizio">Torna su ↑</a>
   </footer>

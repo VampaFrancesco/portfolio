@@ -13,3 +13,33 @@ photo.addEventListener('click', () => {
   index = (index + 1) % captions.length
   caption.textContent = captions[index]
 })
+
+const degree = document.querySelector('#degree')
+const certificate = document.querySelector('#certificate')
+if (certificate?.showModal) {
+  const sheet = certificate.querySelector('.certificate-sheet')
+  const zoom = certificate.querySelector('.zoom')
+  const enlarge = zoom.textContent
+  degree.setAttribute('aria-haspopup', 'dialog')
+  degree.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    certificate.showModal()
+  })
+  certificate.querySelector('.dismiss').addEventListener('click', () => certificate.close())
+  certificate.addEventListener('click', event => {
+    if (event.target === certificate) certificate.close()
+  })
+  zoom.addEventListener('click', () => {
+    const expanded = sheet.classList.toggle('expanded')
+    zoom.textContent = expanded ? zoom.dataset.reset : enlarge
+    sheet.tabIndex = expanded ? 0 : -1
+    if (expanded) sheet.focus({ preventScroll: true })
+  })
+  certificate.addEventListener('close', () => {
+    sheet.classList.remove('expanded')
+    sheet.tabIndex = -1
+    sheet.scrollTo(0, 0)
+    zoom.textContent = enlarge
+  })
+}

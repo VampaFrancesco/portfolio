@@ -77,9 +77,9 @@ article { position: relative; display: flex; flex-direction: column; }
 .cover img { width: 100%; transition: transform .35s; }
 article:hover img { transform: scale(1.045); }
 h3 { font-size: clamp(1.3rem,2vw,1.7rem); letter-spacing: -.04em; margin: .65em 0 .3em; }
-h3 a,.links a { @apply flex items-center justify-between gap-1; }
+article h3 a,.links a { @apply flex items-center justify-between gap-1; }
 h3 svg,.links svg { width: .94em; }
-h3 a::after { content: ''; position: absolute; inset: 0; }
+article h3 a::after { content: ''; position: absolute; inset: 0; }
 article p,.bio,.info p { line-height: 1.7; color: #41463f; }
 article p { margin-bottom: 1.2rem; }
 small { color: var(--color-leaf); margin-top: auto; }
@@ -185,3 +185,29 @@ footer { border-top: 1px solid var(--color-rule); font-size: .9rem; padding: 2re
   .card-actions,.wallet-links { justify-content: center; }
   .hero { padding-bottom: 90px; }
 }
+
+#degree { display: inline-block; }
+#degree span {
+  display: flex; width: fit-content; align-items: center; gap: .3rem; margin-top: .35rem;
+  font-size: .92rem; font-weight: 700; letter-spacing: 0; color: var(--color-leaf);
+  text-decoration: underline; text-underline-offset: .2em;
+}
+#degree svg { width: 1.15em; height: 1.15em; }
+#degree:hover span { text-decoration-thickness: 2px; }
+#certificate {
+  margin: auto; width: min(94vw, 58rem); max-height: 92dvh; border-radius: 1rem;
+  color: var(--color-ink); background: #f8f8f1; overscroll-behavior: contain;
+}
+#certificate::backdrop { background: rgb(10 25 17 / 65%); }
+html:has(#certificate[open]) { overflow: hidden; }
+.certificate-body { padding: clamp(1rem, 3vw, 1.75rem); }
+.certificate-body h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.certificate-body p { font-size: .94rem; color: #41463f; line-height: 1.6; }
+.certificate-body button { cursor: pointer; min-height: 44px; font-weight: 700; border-radius: 2rem; }
+.dismiss { display: grid; place-items: center; width: 44px; flex-shrink: 0; background: #e6e9df; }
+.certificate-sheet { margin: 1.2rem 0 .9rem; overflow: auto; max-height: 57dvh; border: 1px solid var(--color-rule); background: white; }
+.certificate-sheet img { width: 100%; }
+.certificate-sheet.expanded img { width: 1524px; max-width: none; }
+.certificate-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.zoom { padding: .5rem 1rem; border: 1px solid var(--color-leaf); color: var(--color-leaf); }
+.certificate-body button:hover { color: white; background: var(--color-leaf); }

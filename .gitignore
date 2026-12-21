@@ -36,3 +36,8 @@ test-results/
 *service-account*.json
 *service_account*.json
 *wallet*key*.json
+
+# Private educational records
+*[Ll]aurea*.pdf
+*[Cc]ertificat*.pdf
+*.p7m

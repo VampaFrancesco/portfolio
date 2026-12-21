@@ -44,3 +44,18 @@ test('il selettore conserva il tipo di pagina e gli indirizzi sono nella sitemap
     }
   }
 })
+
+test('la triennale apre soltanto l’estratto pubblico in entrambe le lingue', () => {
+  for (const page of ['index.html', 'en/index.html']) {
+    const html = readFileSync('dist/' + page, 'utf8')
+    assert.match(html, /<a id="degree" href="\/laurea-informatica.webp" aria-controls="certificate">\s*(Laurea triennale|Bachelor’s degree)/)
+    assert.match(html, /<dialog id="certificate"[\s\S]*?<img src="\/laurea-informatica.webp"/)
+    assert.doesNotMatch(html, /\.pdf\b/i)
+  }
+  const image = readFileSync('dist/laurea-informatica.webp')
+  assert.equal(image.toString('ascii', 8, 16), 'WEBPVP8L')
+  // Only one lossless bitmap, no EXIF, XMP, or appended data.
+  const length = image.readUInt32LE(16)
+  assert.equal(image.length, 20 + length + length % 2)
+  assert.equal(readdirSync('dist', { recursive: true }).some(name => /\.(pdf|p7m)$/i.test(name)), false)
+})

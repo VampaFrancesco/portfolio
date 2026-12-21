@@ -135,7 +135,10 @@
         <li>
           <p class="period">Sep 2022 – Oct 2026</p>
           <div>
-            <h3>Bachelor’s degree in Computer Science</h3>
+            <h3><a id="degree" href="/laurea-informatica.webp" aria-controls="certificate">
+              Bachelor’s degree in Computer Science
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>View certificate</span>
+            </a></h3>
             <p class="school">University of L’Aquila</p>
             <p class="note">For my thesis, I built a patient portal for a dermatology decision support system, giving patients online access and supporting follow-up care.</p>
           </div>
@@ -169,6 +172,24 @@
       </div>
     </section>
   </main>
+  <dialog id="certificate" aria-labelledby="certificate-title" aria-describedby="certificate-note">
+    <div class="certificate-body">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="certificate-title">Degree certificate</h2>
+        <button type="button" class="dismiss" aria-label="Close" autofocus>
+          <svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 4 12 12M4 16 16 4"/></svg>
+        </button>
+      </div>
+      <p>Computer Science · University of L’Aquila · 17 October 2026</p>
+      <div class="certificate-sheet">
+        <img src="/laurea-informatica.webp" width="1524" height="732" loading="lazy" alt="Francesco Vampa earned a three-year bachelor’s degree in Computer Science (L-31) on 17 October 2026.">
+      </div>
+      <div class="certificate-tools">
+        <p id="certificate-note">Redacted excerpt from the original Italian certificate.</p>
+        <button class="zoom" type="button" data-reset="Fit to window">Zoom in</button>
+      </div>
+    </div>
+  </dialog>
   <footer class="wrap flex flex-wrap items-center justify-between gap-4">
     <span>© 2026 Francesco Vampa</span><a href="/en/privacy/">Privacy and cookies</a><a href="#top">Back to top ↑</a>
   </footer>
