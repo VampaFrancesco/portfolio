@@ -1,7 +1,14 @@
 # Francesco Vampa
 
-Portfolio personale in italiano e inglese, generato con Node.js, Vite e Tailwind CSS.
+[Portfolio personale](https://francescovampa.it/) in italiano e inglese, generato con Node.js, Vite e Tailwind CSS.
 Le pagine sono statiche. I link e i contenuti restano accessibili anche senza JavaScript.
+
+## Progetti
+
+- [SoccorsoWeb](https://francescovampa.it/progetti/soccorsoweb/)
+- [Smart Farm IoT](https://francescovampa.it/progetti/smart-farm-iot/)
+- [Architect Council](https://francescovampa.it/progetti/architect-council/)
+- [Scacchi](https://francescovampa.it/progetti/scacchi/)
 
 ## Sviluppo
 
@@ -15,6 +22,11 @@ Con Node.js 24 LTS e npm, eseguire `npm ci`, poi `npm run dev`.
 - `public/` contiene la foto di laurea in WebP, le copertine illustrative in pixel art create con ImageGen e le licenze dei font distribuiti localmente.
 - Vercel usa il preset Vite, il comando `npm run build` e la directory `dist`. Le intestazioni HTTP sono in `vercel.json`. Il sito funziona anche senza configurare i pass.
 - Il sito non integra analytics o strumenti di profilazione. Prima di aggiungere servizi esterni, riesaminare `privacy/index.html`, la policy CSP e le eventuali necessità di consenso. Verificare periodicamente le condizioni dei fornitori.
+
+## Indicizzazione
+
+Le due home descrivono lo stesso profilo in JSON-LD. Quando si aggiornano i dati personali, allineare anche i blocchi `ProfilePage` e `Person`. Le schede generano i dati `SoftwareSourceCode` dal catalogo.
+Vercel invia `X-Robots-Tag: noindex` per l’estratto pubblico della laurea e la vCard. I due file restano pubblici e accessibili ai crawler perché possano leggere l’intestazione.
 
 ## Biglietto da visita
 

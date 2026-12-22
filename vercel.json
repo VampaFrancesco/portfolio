@@ -25,6 +25,15 @@
       ]
     },
     {
+      "source": "/laurea-informatica.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/card/francesco-vampa.vcf",
       "headers": [
         {
@@ -34,6 +43,10 @@
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"francesco-vampa.vcf\""
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },

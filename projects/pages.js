@@ -16,6 +16,28 @@ function render(project, lang) {
   const p = project[lang]
   const title = escape(p.title) + ' | Francesco Vampa'
   const description = escape(p.intro)
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url,
+    inLanguage: lang,
+    name: p.title,
+    mainEntity: {
+      '@type': 'SoftwareSourceCode',
+      '@id': repo + '#source',
+      name: p.name,
+      description: p.intro,
+      codeRepository: repo,
+      image: origin + '/' + project.cover + '.webp',
+      keywords: project.stack,
+      contributor: {
+        '@type': 'Person',
+        '@id': origin + '/#francesco-vampa',
+        name: 'Francesco Vampa',
+        url: origin + '/',
+      },
+    },
+  }).replaceAll('<', '\\u003c')
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -29,11 +51,13 @@ function render(project, lang) {
   <link rel="alternate" hreflang="x-default" href="${origin + route(project.slug, 'it')}">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="${local('it_IT','en_GB')}">
+  <meta property="og:locale:alternate" content="${local('en_GB','it_IT')}">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${origin}/${project.cover}.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${schema}</script>
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/src/style.css">
 </head>
