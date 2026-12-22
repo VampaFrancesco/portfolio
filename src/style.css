@@ -261,8 +261,7 @@ html:has(dialog[open]) { overflow: hidden; }
 /* The footer surprise is opt-in. The page itself stays in place. */
 .signature { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
 #gauntlet:not([hidden]) {
-  display: inline-flex; align-items: center; min-height: 46px; gap: .25rem;
-  color: var(--color-leaf); cursor: pointer; font: 600 1.22rem/1 Caveat,cursive;
+  display: grid; place-items: center; width: 46px; height: 46px; cursor: pointer;
 }
 #gauntlet img { transform: rotate(-12deg); transition: transform .25s; }
 #gauntlet:is(:hover,:focus-visible) img { transform: rotate(7deg) scale(1.16); }
@@ -304,5 +303,4 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 380px) {
   .signature { font-size: .82rem; column-gap: .35rem; }
-  #gauntlet:not([hidden]) { font-size: 1.1rem; }
 }
