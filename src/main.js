@@ -1,3 +1,6 @@
+import { setupCard } from './card.js'
+import { setupSnap } from './snap.js'
+
 const photo = document.querySelector('#photo')
 const caption = photo.querySelector('span')
 const jokes = {
@@ -43,3 +46,6 @@ if (certificate?.showModal) {
     zoom.textContent = enlarge
   })
 }
+
+setupCard()
+setupSnap()

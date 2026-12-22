@@ -110,7 +110,7 @@ footer { border-top: 1px solid var(--color-rule); font-size: .9rem; padding: 2re
   .block-section { padding: 36px 0 58px; }
   .more { font-size: .88rem; }
   h3 { font-size: 1.55rem; }
-  footer span { width: 100%; }
+  footer span,.signature { width: 100%; }
 }
 @media(max-width: 575px) {
   header .dark { display: none; }
@@ -173,8 +173,39 @@ footer { border-top: 1px solid var(--color-rule); font-size: .9rem; padding: 2re
 }
 .contacts h2 { grid-area: heading; align-self: end; }
 .contacts .links { grid-area: links; }
-.business-card { grid-area: card; width: min(90%, 290px); border-radius: 1.4rem; overflow: hidden; box-shadow: 0 8px 14px -8px #0e302635; }
-.business-card:hover { transform: translateY(-3px); }
+.business-card { grid-area: card; width: min(90%,290px); cursor: zoom-in; }
+.business-card:disabled { cursor: auto; }
+.business-card,.card-stage { perspective: 1100px; border-radius: 1.4rem; }
+.card-face {
+  display: block; position: relative; border-radius: inherit; overflow: hidden; pointer-events: none;
+  box-shadow: 0 8px 14px -8px #0e302635;
+  transform: rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+  transition: transform .42s ease-out, box-shadow .3s;
+}
+.card-face img { width: 100%; }
+.card-face::after {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(ellipse at var(--shine-x) var(--shine-y), #fff6, transparent 56%);
+  mask-image: linear-gradient(black 25%, transparent 43% 74%, black 88%);
+}
+.card-face.tilting { box-shadow: 0 3px #75ab99, 0 22px 34px -12px #0e302659; transition-duration: .12s; }
+.card-face.tilting::after { opacity: 1; }
+#card-viewer {
+  margin: auto; border: 0; background: transparent; overflow: visible;
+  width: min(87vw,54dvh,460px); max-width: none; max-height: none;
+}
+#card-viewer::backdrop { background: rgb(6 17 14 / 82%); }
+#card-viewer .dismiss {
+  position: absolute; right: -1rem; top: -1rem; z-index: 1;
+  background: white; color: var(--color-ink); height: 44px; border-radius: 50%;
+  font-size: 1.75rem; cursor: pointer; box-shadow: 0 3px 14px #0002;
+}
+.card-stage { touch-action: pinch-zoom; user-select: none; cursor: grab; }
+.card-stage:active { cursor: grabbing; }
+@media (prefers-reduced-motion: no-preference) {
+  #card-viewer[open] .card-stage { animation: lift-card .36s ease-out; }
+  @keyframes lift-card { from { opacity: 0; transform: perspective(1000px) rotateY(-16deg) scale(.84); } }
+}
 .card-actions { grid-area: actions; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .card-actions .pill { font-size: .96rem; gap: .6rem; padding: .85rem 1.2rem; }
 .save-image { color: var(--color-leaf); font-weight: 750; text-decoration: underline; text-underline-offset: .24rem; }
@@ -199,7 +230,7 @@ footer { border-top: 1px solid var(--color-rule); font-size: .9rem; padding: 2re
   color: var(--color-ink); background: #f8f8f1; overscroll-behavior: contain;
 }
 #certificate::backdrop { background: rgb(10 25 17 / 65%); }
-html:has(#certificate[open]) { overflow: hidden; }
+html:has(dialog[open]) { overflow: hidden; }
 .certificate-body { padding: clamp(1rem, 3vw, 1.75rem); }
 .certificate-body h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
 .certificate-body p { font-size: .94rem; color: #41463f; line-height: 1.6; }
@@ -225,4 +256,53 @@ html:has(#certificate[open]) { overflow: hidden; }
   .project { grid-template-columns: minmax(0,1fr); align-content: center; gap: 2rem; padding-block: 2rem; }
   .project h1 { font-size: min(12vw,4.5rem); }
   .project .label { font-size: .72rem; }
+}
+
+/* The footer surprise is opt-in. The page itself stays in place. */
+.signature { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
+#gauntlet:not([hidden]) {
+  display: inline-flex; align-items: center; min-height: 46px; gap: .25rem;
+  color: var(--color-leaf); cursor: pointer; font: 600 1.22rem/1 Caveat,cursive;
+}
+#gauntlet img { transform: rotate(-12deg); transition: transform .25s; }
+#gauntlet:is(:hover,:focus-visible) img { transform: rotate(7deg) scale(1.16); }
+#snap {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  background: #0c0b10; color: white; overflow: hidden; cursor: pointer;
+}
+#snap[open] { display: grid; place-items: center; }
+#snap::backdrop,#snap.playing { background: transparent; }
+#snap canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#snap-quote {
+  position: relative; text-align: center; font-weight: 500; font-size: clamp(2rem,10vw,8rem);
+  line-height: 1.1; letter-spacing: -.06em; color: #fff6ea;
+}
+#snap-quote strong {
+  font-weight: 800; color: #ffc795; text-shadow: 0 0 .45em #ff672b40;
+}
+#snap-quote::before {
+  content: ''; display: block; width: .68em; aspect-ratio: 1; margin: 0 auto .42em;
+  background: radial-gradient(circle,#fff 22%,#b5efff 27%,#20475b 32%,#0b1522 42%,transparent 44% 64%,#adf3ff 66%,transparent 70%),
+    repeating-conic-gradient(#84e1ff 0 10deg,#193647 10deg 18deg);
+  border-radius: 50%; box-shadow: 0 0 .3em #51dfff66,0 0 1.2em #419cff44;
+}
+#snap button {
+  position: absolute; bottom: max(4%,env(safe-area-inset-bottom)); min-height: 44px; padding: 0 1.1rem;
+  border-radius: 2rem; background: #19171fec; color: #fff; cursor: pointer; font-size: .9rem;
+}
+#snap.playing #snap-quote { animation: reveal-quote .65s 1.25s both ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  #snap.playing button:not(:focus-visible) { animation: reveal-exit .3s .8s both; }
+  @keyframes reveal-exit { from { opacity: 0; } }
+}
+#snap.playing { animation: restore-site .65s 4.1s forwards; }
+@keyframes reveal-quote { from { opacity: 0; transform: translateY(12px); letter-spacing: .02em; } }
+@keyframes restore-site { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #snap.playing,#snap.playing #snap-quote { animation: none; }
+  #gauntlet:is(:hover,:focus-visible) img { transform: rotate(-12deg); }
+}
+@media (max-width: 380px) {
+  .signature { font-size: .82rem; column-gap: .35rem; }
+  #gauntlet:not([hidden]) { font-size: 1.1rem; }
 }

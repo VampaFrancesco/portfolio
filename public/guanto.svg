@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 40" shape-rendering="crispEdges">
+  <!-- Armoured fingers and thumb -->
+  <path fill="#291b25" d="M3 16h1v-1h4v-3h1v-1h4V7h1V6h4V3h1V2h4v1h1v10h2v-2h1v-1h4v1h1v6h-1v3h-2v4h-2v3h-2v4h1v7H8v-7h1v-3H7v-2H5v-4H3Z"/>
+  <path fill="#ad2332" d="M4 16h4v6H4zm5-4h4v9H9zm5-5h4v13h-4zm5-4h4v17h-4zm5 11h3v-3h4v6h-1v2h-2v3h-3v-4h-1Z"/>
+  <path fill="#f54236" d="M4 16h3v3H4zm5-4h3v5H9zm5-5h3v8h-3zm5-4h3v12h-3zm8 8h3v5h-3zm-3 3h2v3h-2Z"/>
+  <path fill="#ffda71" d="M4 18h4v1H4zm5-4h4v2H9zm5-4h4v2h-4zm5-4h4v2h-4zm0 5h4v1h-4zm8 3h4v2h-4Z"/>
+  <path fill="#ffaf85" d="M9 12h3v1H9zm5-5h3v1h-3zm5-4h3v1h-3zm8 8h3v1h-3Z"/>
+  <!-- Dorsal plates and cuff -->
+  <path fill="#b52431" d="M6 21h7v-3h11v4h3v2h-1v2h-2v4H10v-3H8v-2H6zM9 31h16v6H9z"/>
+  <path fill="#f44a38" d="M7 22h5v2h2v4h-4v-2H8v-2H7zm12-3h5v5h-2v3h-2zM9 32h5v4H9zm7 1h6v4h-6z"/>
+  <path fill="#ffcd5c" d="M6 22h1v2H6zm2 3h2v2H8zm2 2h3v2h-3zm10 0h3v2h-3zm3-3h2v2h-2zM9 31h6v1H9zm10 0h6v1h-6zM9 36h5v1H9zm11 0h5v1h-5z"/>
+  <path fill="#421f26" d="M4 19h5v4H4zm5-2h5v5H9zm5-2h5v5h-5zm5 0h5v5h-5zm6 2h5v4h-5zm-13 5h2v-2h5v2h2v5h-2v2h-5v-2h-2zM14 31h1v2h4v-2h1v3h-6z"/>
+  <path fill="#b25fff" d="M5 20h3v2H5z"/>
+  <path fill="#29aaff" d="M10 18h3v3h-3z"/>
+  <path fill="#ff3445" d="M15 16h3v3h-3z"/>
+  <path fill="#ff9526" d="M20 16h3v3h-3z"/>
+  <path fill="#33dd88" d="M26 18h3v2h-3z"/>
+  <path fill="#f09a23" d="M13 22h2v-1h3v1h2v5h-2v1h-3v-1h-2z"/>
+  <path fill="#ffe750" d="M14 23h1v-1h3v1h1v3h-1v1h-3v-1h-1z"/>
+  <path fill="#fffde0" d="M5 20h1v1H5zm5-2h2v1h-2zm5-2h2v1h-2zm5 0h2v1h-2zm6 2h1v1h-1zm-11 5h2v2h-2z"/>
+  <path fill="#d38819" d="M7 2h1v3h3v1H8v3H7V6H4V5h3zm23 21h1v2h2v1h-2v2h-1v-2h-2v-1h2zM28 4h2v2h-2zM2 9h2v2H2z"/>
+</svg>

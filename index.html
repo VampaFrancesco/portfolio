@@ -197,9 +197,9 @@
     </section>
     <section id="social" class="block-section contacts">
       <h2>Social e contatti<span>.</span></h2>
-      <a class="business-card" href="/card/francesco-vampa.png" aria-label="Ingrandisci il biglietto da visita di Francesco Vampa">
-        <img src="/card/francesco-vampa.png" loading="lazy" width="1260" height="1854" alt="Biglietto da visita con QR per francescovampa.it">
-      </a>
+      <button class="business-card" type="button" aria-controls="card-viewer" aria-haspopup="dialog" disabled aria-label="Ingrandisci il biglietto da visita di Francesco Vampa">
+        <span class="card-face"><img src="/card/francesco-vampa.png" loading="lazy" width="1260" height="1854" alt="Biglietto da visita con QR per francescovampa.it"></span>
+      </button>
       <div class="links">
         <a href="mailto:francescovampa@gmail.com">francescovampa@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a>
         <a rel="me" href="https://github.com/VampaFrancesco">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
@@ -215,6 +215,17 @@
       </div>
     </section>
   </main>
+  <dialog id="card-viewer" aria-label="Biglietto da visita di Francesco Vampa">
+    <button class="dismiss" type="button" aria-label="Chiudi" autofocus>×</button>
+    <div class="card-stage">
+      <div class="card-face"><img src="/card/francesco-vampa.png" loading="lazy" width="1260" height="1854" alt="Biglietto da visita di Francesco Vampa" draggable="false"></div>
+    </div>
+  </dialog>
+  <dialog id="snap" aria-labelledby="snap-quote">
+    <canvas aria-hidden="true"></canvas>
+    <div id="snap-quote" lang="en" data-nosnippet>I am <strong>Iron Man</strong></div>
+    <button type="button" autofocus>Torna al sito ↩</button>
+  </dialog>
   <dialog id="certificate" aria-labelledby="certificate-title" aria-describedby="certificate-note">
     <div class="certificate-body">
       <div class="flex items-center justify-between gap-3">
@@ -234,7 +245,14 @@
     </div>
   </dialog>
   <footer class="wrap flex flex-wrap items-center justify-between gap-4">
-    <span>© 2026 Francesco Vampa</span><a href="/privacy/">Privacy e cookie</a><a href="#inizio">Torna su ↑</a>
+    <div class="signature">
+      © 2026 Francesco Vampa
+      <button id="gauntlet" type="button" aria-controls="snap" aria-haspopup="dialog" aria-label="Non cliccare! Attiva lo schiocco del guanto" hidden>
+        <img src="/guanto.svg" alt="" width="42" height="46">
+        Non cliccare!
+      </button>
+    </div>
+    <a href="/privacy/">Privacy e cookie</a><a href="#inizio">Torna su ↑</a>
   </footer>
 </body>
 </html>
